@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>McCabe and Son Roofing | Roofing, Siding &amp; Gutters Since 1980 | Morton, Pennsylvania</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   V5 CONTRACTOR PREVIEW TEMPLATE — Aura Design Language, Photo-Rich
+
+   Extends V3 with:
+   - Stock or AI-generated hero photo
+   - Photo headers on service cards (6 cards)
+   - Photo squares on about-feature blocks (4 photos)
+   - Dedicated project gallery section (uniform 3x2 grid, 6 photos)
+   - Transparent-logo workflow (NO white-box bug)
+
+   The CSS assumes the logo image has been pre-processed:
+   white background stripped to transparent alpha. Use the Python
+   PIL workflow documented in the skill — do NOT pass an opaque-
+   background JPG/PNG straight from a contractor's CDN.
+
+   CSS custom properties for instant brand theming.
+   Lucide icons via CDN. IntersectionObserver scroll animations.
+   Self-contained except Google Fonts + Lucide CDN.
+   ═══════════════════════════════════════════════════════════════ */
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;color:#1e293b;background:#f8fafc;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;line-height:1.6}
+::selection{background:var(--accent);color:var(--accent-text)}
+
+/* ── Brand Theme Variables ── */
+:root{
+  --brand:#1d3557;
+  --brand-dark:#0a1623;
+  --brand-dark-rgb:10,22,35;
+  --brand-mid:#15273f;
+  --accent:#d4a24c;
+  --accent-hover:#b8862e;
+  --accent-text:#1a1a1a;
+  --slate-50:#f8fafc;
+  --slate-100:#f1f5f9;
+  --slate-200:#e2e8f0;
+  --slate-300:#cbd5e1;
+  --slate-400:#94a3b8;
+  --slate-500:#64748b;
+  --slate-600:#475569;
+  --slate-700:#334155;
+  --slate-800:#1e293b;
+  --slate-900:#0f172a;
+}
+
+.container{max-width:1280px;margin:0 auto;padding:0 24px}
+
+/* ─── Navigation ─── */
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:16px 24px;transition:all 0.35s ease}
+.nav-inner{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+.nav-logo{display:flex;align-items:center;gap:8px;text-decoration:none}
+/* Logo: the image MUST have a transparent background (strip white via PIL workflow before
+   publishing publicly). Drop shadow at top makes it legible on the hero photo; cleared on scroll
+   when the nav has a white backdrop. */
+.nav-logo img{height:44px;width:auto;display:block;transition:filter 0.35s ease;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.35))}
+/* Text fallback — only used if the contractor truly has no usable logo. Set img to display:none
+   and uncomment to enable. */
+.nav-logo-text{display:none;font-size:22px;letter-spacing:-0.025em;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,0.3)}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-links a{color:rgba(255,255,255,0.9);text-decoration:none;font-size:14px;font-weight:500;transition:color 0.2s}
+.nav-links a:hover{color:var(--accent)}
+.nav-cta{background:var(--accent);color:var(--accent-text) !important;padding:10px 24px;border-radius:100px;font-size:14px;font-weight:600;transition:background 0.2s}
+.nav-cta:hover{background:var(--accent-hover)}
+
+.nav-scrolled{background:rgba(255,255,255,0.97);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 1px 3px rgba(0,0,0,0.06);padding:10px 24px}
+.nav-scrolled .nav-logo img{filter:none}
+.nav-scrolled .nav-logo-text{color:var(--brand)}
+.nav-scrolled .nav-links a{color:var(--slate-600)}
+.nav-scrolled .nav-links a:hover{color:var(--accent)}
+.nav-scrolled .nav-cta{background:var(--brand);color:#fff !important}
+.nav-scrolled .nav-cta:hover{background:var(--brand-dark)}
+
+/* ─── Hero ─── */
+.hero{position:relative;min-height:92vh;display:flex;align-items:center;justify-content:center;clip-path:polygon(0 0,100% 0,100% 88%,50% 100%,0 88%)}
+.hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;background-color:var(--brand-dark)}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(var(--brand-dark-rgb),0.85),rgba(var(--brand-dark-rgb),0.55) 45%,rgba(var(--brand-dark-rgb),0.92))}
+.hero-content{position:relative;z-index:2;text-align:center;max-width:900px;padding:0 16px 80px;margin-top:80px}
+.hero-label{font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;display:block}
+.hero h1{font-size:clamp(32px,5vw,60px);letter-spacing:-0.025em;font-weight:600;color:#fff;line-height:1.1;margin-bottom:24px}
+.hero-intro{font-size:16px;color:var(--slate-300);max-width:640px;margin:0 auto 40px;line-height:1.625;font-weight:500}
+.hero-stats{display:flex;gap:48px;justify-content:center;margin-bottom:40px;flex-wrap:wrap}
+.hero-stat .number{font-size:36px;letter-spacing:-0.025em;font-weight:600;color:#fff}
+.hero-stat .label{font-size:14px;font-weight:500;color:var(--slate-400);margin-top:4px}
+.hero-buttons{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+
+/* ─── Buttons ─── */
+.btn{padding:14px 32px;border-radius:100px;font-size:16px;font-weight:600;text-decoration:none;display:inline-block;transition:all 0.2s;border:none;cursor:pointer}
+.btn-accent{background:var(--accent);color:var(--accent-text)}
+.btn-accent:hover{background:var(--accent-hover)}
+.btn-outline-white{background:transparent;border:1px solid #fff;color:#fff}
+.btn-outline-white:hover{background:rgba(255,255,255,0.1)}
+.btn-brand{background:var(--brand);color:#fff}
+.btn-brand:hover{background:var(--brand-dark)}
+.btn-ghost-accent{background:rgba(212,162,76,0.18);color:var(--accent);font-size:14px;padding:10px 24px}
+.btn-ghost-accent:hover{background:rgba(212,162,76,0.28)}
+
+/* ─── Section Headers ─── */
+.section{padding:96px 0}
+.section-alt{background:var(--slate-50)}
+.section-header{text-align:center;margin-bottom:64px}
+.section-label{font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;display:block}
+.section-title{font-size:clamp(28px,3.5vw,40px);letter-spacing:-0.025em;font-weight:600;color:var(--slate-900)}
+.section-subtitle{font-size:16px;color:var(--slate-600);max-width:640px;margin:12px auto 0;line-height:1.625;font-weight:400}
+
+/* ─── Service Cards (Photo-Rich) ─── */
+.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.card{background:#fff;border-radius:1.5rem;padding:0;border:1px solid var(--slate-100);transition:all 0.3s;text-align:center;overflow:hidden}
+.card:hover{box-shadow:0 25px 50px -12px rgba(0,0,0,0.08),0 25px 50px -12px rgba(203,213,225,0.5);transform:translateY(-2px)}
+.card-photo{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;background:var(--slate-100)}
+.card-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.6s cubic-bezier(0.16,1,0.3,1)}
+.card:hover .card-photo img{transform:scale(1.04)}
+.card-icon{width:64px;height:64px;background:#fff;border:4px solid #fff;border-radius:1rem;display:flex;align-items:center;justify-content:center;margin:-32px auto 16px;color:var(--brand);position:relative;z-index:1;box-shadow:0 4px 12px rgba(0,0,0,0.08)}
+.card-icon i{width:32px;height:32px}
+.card-body{padding:0 32px 32px}
+.card h3{font-size:20px;letter-spacing:-0.025em;font-weight:600;color:var(--slate-900);margin-bottom:12px}
+.card p{font-size:16px;color:var(--slate-600);line-height:1.625}
+
+.card-dark{background:var(--brand-dark);border-color:rgba(255,255,255,0.05);box-shadow:0 25px 50px -12px rgba(0,0,0,0.25)}
+.card-dark:hover{box-shadow:0 25px 50px -12px rgba(0,0,0,0.35)}
+.card-dark .card-icon{background:var(--brand-dark);border-color:var(--brand-dark);color:var(--accent)}
+.card-dark h3{color:#fff}
+.card-dark p{color:var(--slate-300)}
+.card-dark .card-photo{background:rgba(255,255,255,0.05)}
+
+/* ─── About: Two-Column with Photo Features ─── */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.about-label{font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;display:block}
+.about-title{font-size:clamp(28px,3.5vw,40px);letter-spacing:-0.025em;font-weight:600;color:var(--slate-900);margin-bottom:24px}
+.about-text{font-size:16px;color:var(--slate-600);line-height:1.625;margin-bottom:24px}
+.about-stats{display:flex;gap:48px;border-top:1px solid var(--slate-200);padding-top:32px;margin-top:32px;flex-wrap:wrap}
+.about-stats h4{font-size:24px;letter-spacing:-0.025em;font-weight:600;color:var(--slate-900);margin-bottom:4px}
+.about-stats p{font-size:14px;font-weight:500;color:var(--slate-500)}
+.about-features{display:flex;flex-direction:column;gap:32px}
+.about-feature{display:flex;gap:24px;align-items:flex-start}
+.about-feature-photo{width:96px;height:96px;min-width:96px;border-radius:1.25rem;overflow:hidden;background:var(--slate-100)}
+.about-feature-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.about-feature h3{font-size:20px;letter-spacing:-0.025em;font-weight:600;color:var(--slate-900);margin-bottom:8px}
+.about-feature p{font-size:16px;color:var(--slate-600);line-height:1.625}
+
+/* ─── Project Gallery (uniform 3x2 grid — DEFAULT)
+   This is the version that proved best in real previews — clean and balanced.
+   Optional mosaic variants (.tall, .wide) are available below if a brief calls
+   for visual rhythm, but use sparingly: in practice a uniform grid reads cleaner
+   and avoids the dominant-tile problem. */
+.gallery-section{padding:96px 0;background:var(--slate-50)}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gallery-tile{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:1.25rem;background:var(--slate-100);cursor:pointer}
+.gallery-tile.tall{grid-row:span 2;aspect-ratio:auto}    /* optional mosaic variant */
+.gallery-tile.wide{grid-column:span 2}                    /* optional mosaic variant */
+.gallery-tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.6s cubic-bezier(0.16,1,0.3,1)}
+.gallery-tile:hover img{transform:scale(1.05)}
+.gallery-caption{position:absolute;left:0;right:0;bottom:0;padding:16px 20px;color:#fff;font-size:14px;font-weight:500;background:linear-gradient(to top,rgba(0,0,0,0.7),rgba(0,0,0,0));opacity:0;transition:opacity 0.3s}
+.gallery-tile:hover .gallery-caption{opacity:1}
+
+/* ─── Service Areas ─── */
+.area-pills{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:32px}
+.area-pill{padding:10px 24px;background:#fff;border:1px solid var(--slate-100);border-radius:100px;font-size:14px;font-weight:500;color:var(--slate-700);transition:all 0.2s}
+.area-pill:hover{border-color:var(--brand);background:var(--slate-50)}
+
+/* ─── Dark Section Island ─── */
+.dark-island{background:var(--brand-dark);border-radius:3rem;margin:0 24px;padding:96px 24px;position:relative;overflow:hidden}
+.dark-island::before{content:'';position:absolute;inset:0;opacity:0.06;background-image:radial-gradient(circle at 2px 2px,#fff 1px,transparent 0);background-size:40px 40px}
+.dark-island .container{position:relative;z-index:1}
+.dark-island .section-label{color:var(--accent)}
+.dark-island .section-title{color:#fff}
+.dark-island .section-subtitle{color:var(--slate-400)}
+
+.dark-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);border-radius:1.5rem;padding:32px;transition:all 0.3s}
+.dark-card:hover{background:rgba(255,255,255,0.07);border-color:rgba(255,255,255,0.1);box-shadow:0 20px 40px rgba(0,0,0,0.2)}
+.dark-card .star-row{display:flex;gap:4px;margin-bottom:16px}
+.dark-card .star-row i{width:16px;height:16px;color:var(--accent);fill:var(--accent)}
+.dark-card .review-text{font-size:16px;color:rgba(255,255,255,0.7);line-height:1.625;font-style:italic;margin-bottom:24px}
+.dark-card .review-author{font-size:18px;letter-spacing:-0.025em;font-weight:600;color:#fff}
+
+/* ─── CTA ─── */
+.cta-section{padding:96px 24px}
+.cta-island{background:var(--brand-dark);border-radius:2.5rem;padding:48px;position:relative;overflow:hidden;text-align:center}
+.cta-island::before{content:'';position:absolute;inset:0;opacity:0.04;background-image:radial-gradient(circle at 2px 2px,#fff 1px,transparent 0);background-size:40px 40px}
+.cta-island>*{position:relative;z-index:1}
+.cta-island .section-label{color:var(--accent);margin-bottom:8px}
+.cta-island h2{font-size:clamp(28px,3.5vw,40px);letter-spacing:-0.025em;font-weight:600;color:#fff;margin-bottom:16px}
+.cta-island>p{font-size:16px;color:var(--slate-300);max-width:640px;margin:0 auto 32px;line-height:1.625}
+.cta-phone{font-size:clamp(28px,5vw,48px);letter-spacing:-0.025em;font-weight:600;color:var(--accent);text-decoration:none;display:block;margin-bottom:12px}
+.cta-phone:hover{opacity:0.85}
+.cta-details{font-size:14px;font-weight:500;color:var(--slate-400);margin-bottom:12px}
+.cta-email{font-size:14px;font-weight:500;color:var(--slate-400);margin-bottom:32px}
+.cta-email a{color:var(--accent);text-decoration:none}
+.cta-email a:hover{text-decoration:underline}
+
+/* ─── Footer ─── */
+.footer{background:var(--brand-dark);color:var(--slate-300);padding:80px 0 48px;border-radius:3rem 3rem 0 0;margin-top:40px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;border-bottom:1px solid rgba(255,255,255,0.1);padding-bottom:48px;margin-bottom:32px}
+.footer-brand{display:flex;align-items:center;gap:8px;margin-bottom:24px}
+/* Footer brand image: same transparent-bg requirement as the nav. Drop shadow lifts it off the
+   dark backdrop. If the contractor has no transparent logo and stripping fails, swap to
+   .footer-brand-text. */
+.footer-brand img{height:56px;width:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.25))}
+.footer-brand-text{display:none;font-size:24px;letter-spacing:-0.025em;font-weight:700;color:#fff}
+.footer-desc{font-size:14px;color:var(--slate-400);line-height:1.625;max-width:300px;margin-bottom:32px}
+.footer-social{display:flex;gap:12px}
+.footer-social a{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.05);display:flex;align-items:center;justify-content:center;color:var(--slate-400);transition:all 0.2s}
+.footer-social a:hover{background:var(--accent);color:var(--brand-dark)}
+.footer-social a i{width:16px;height:16px}
+.footer h4{font-size:18px;letter-spacing:-0.025em;font-weight:600;color:#fff;margin-bottom:24px}
+.footer ul{list-style:none;display:flex;flex-direction:column;gap:16px}
+.footer ul a{color:var(--slate-400);text-decoration:none;font-size:14px;font-weight:500;transition:color 0.2s}
+.footer ul a:hover{color:var(--accent)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:500;color:var(--slate-500)}
+
+/* ─── Scroll Animations ─── */
+[data-reveal]{opacity:0;transition:opacity 0.8s cubic-bezier(0.16,1,0.3,1),transform 0.8s cubic-bezier(0.16,1,0.3,1)}
+[data-reveal="up"]{transform:translateY(32px)}
+[data-reveal="fade"]{transform:none}
+[data-reveal="scale"]{transform:scale(0.94)}
+[data-reveal].visible{opacity:1;transform:none}
+.hero-content [data-reveal]{transition-delay:calc(var(--i,0) * 0.1s)}
+
+.card,.dark-card,.area-pill,.gallery-tile{opacity:0;transform:translateY(20px);transition:opacity 0.6s cubic-bezier(0.16,1,0.3,1),transform 0.6s cubic-bezier(0.16,1,0.3,1),box-shadow 0.3s,border-color 0.3s,background 0.3s}
+.card-grid.visible .card,.testimonials-grid.visible .dark-card,.gallery-grid.visible .gallery-tile{opacity:1;transform:none}
+.card-grid.visible .card:nth-child(1),.testimonials-grid.visible .dark-card:nth-child(1),.gallery-grid.visible .gallery-tile:nth-child(1){transition-delay:0.05s}
+.card-grid.visible .card:nth-child(2),.testimonials-grid.visible .dark-card:nth-child(2),.gallery-grid.visible .gallery-tile:nth-child(2){transition-delay:0.12s}
+.card-grid.visible .card:nth-child(3),.testimonials-grid.visible .dark-card:nth-child(3),.gallery-grid.visible .gallery-tile:nth-child(3){transition-delay:0.19s}
+.card-grid.visible .card:nth-child(4),.gallery-grid.visible .gallery-tile:nth-child(4){transition-delay:0.26s}
+.card-grid.visible .card:nth-child(5),.gallery-grid.visible .gallery-tile:nth-child(5){transition-delay:0.33s}
+.card-grid.visible .card:nth-child(6),.gallery-grid.visible .gallery-tile:nth-child(6){transition-delay:0.40s}
+
+.area-pills.visible .area-pill{opacity:1;transform:none}
+.area-pills.visible .area-pill:nth-child(1){transition-delay:0.02s}
+.area-pills.visible .area-pill:nth-child(2){transition-delay:0.04s}
+.area-pills.visible .area-pill:nth-child(3){transition-delay:0.06s}
+.area-pills.visible .area-pill:nth-child(4){transition-delay:0.08s}
+.area-pills.visible .area-pill:nth-child(5){transition-delay:0.10s}
+.area-pills.visible .area-pill:nth-child(6){transition-delay:0.12s}
+.area-pills.visible .area-pill:nth-child(7){transition-delay:0.14s}
+.area-pills.visible .area-pill:nth-child(8){transition-delay:0.16s}
+.area-pills.visible .area-pill:nth-child(9){transition-delay:0.18s}
+.area-pills.visible .area-pill:nth-child(10){transition-delay:0.20s}
+.area-pills.visible .area-pill:nth-child(11){transition-delay:0.22s}
+.area-pills.visible .area-pill:nth-child(12){transition-delay:0.24s}
+.area-pills.visible .area-pill:nth-child(13){transition-delay:0.26s}
+.area-pills.visible .area-pill:nth-child(14){transition-delay:0.28s}
+.area-pills.visible .area-pill:nth-child(15){transition-delay:0.30s}
+
+@media(max-width:1024px){
+  .card-grid{grid-template-columns:repeat(2,1fr)}
+  .about-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+  .gallery-tile.wide,.gallery-tile.tall{grid-column:span 1;grid-row:span 1;aspect-ratio:4/3}
+}
+@media(max-width:768px){
+  .hero{min-height:100vh;clip-path:polygon(0 0,100% 0,100% 93%,50% 100%,0 93%)}
+  .hero h1{font-size:32px}
+  .hero-content{margin-top:100px}
+  .card-grid{grid-template-columns:1fr}
+  .testimonials-grid{grid-template-columns:1fr}
+  .about-grid{grid-template-columns:1fr;gap:40px}
+  .nav-links{display:none}
+  .dark-island{border-radius:1.5rem;margin:0 12px;padding:64px 16px}
+  .footer{border-radius:1.5rem 1.5rem 0 0}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;gap:12px;text-align:center}
+  .cta-island{padding:40px 24px;border-radius:1.5rem}
+  .about-stats{gap:32px}
+  .gallery-grid{grid-template-columns:1fr}
+}
+</style>
+<style>
+.ha-img-placeholder{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;background:#f4f4f5;border:1px dashed #d4d4d8;border-radius:8px;color:#71717a;font-size:12px;font-family:system-ui,sans-serif;min-height:80px;padding:16px;box-sizing:border-box;animation:ha-img-pulse 1.5s ease-in-out infinite}
+.ha-img-placeholder.ha-failed{animation:none;opacity:.7}
+@keyframes ha-img-pulse{0%,100%{opacity:1}50%{opacity:.5}}
+@media(prefers-color-scheme:dark){.ha-img-placeholder{background:#27272a;border-color:#3f3f46;color:#a1a1aa}}
+</style>
+</head>
+<body>
+
+<!-- ─── Navigation ─── -->
+<nav class="nav" id="main-nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <!-- Transparent-background logo image. Required: white background stripped via PIL
+           BEFORE the URL is used here. See skill docs for the prep workflow.
+           If a contractor truly has no usable logo, set img display:none and uncomment
+           the text fallback span. -->
+      <img src="https://pub.hyperagent.com/api/published/pbf01KS4B1JRC_Z7K31123AGFVQRWZ/mccabe_logo_clean.png" alt="McCabe and Son Roofing logo">
+      <span class="nav-logo-text">McCabe & Son</span>
+    </a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#about">About</a>
+      <a href="#areas">Service Areas</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact" class="nav-cta">Get a Quote</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ─── Hero ─── -->
+<div class="hero" id="hero">
+  <div class="hero-bg" style="background-image:url('https://pub.hyperagent.com/api/published/pbf01KS4B14CK_5REWJR5R79J8V6Q4/e277ca42-2aa6-4695-9c7c-5513b26426d3.png')"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-label" data-reveal="fade" style="--i:0">Morton, PA · Delaware County · Main Line</span>
+    <h1 data-reveal="up" style="--i:1">Old-world craftsmanship. Three generations on every roof.</h1>
+    <p class="hero-intro" data-reveal="up" style="--i:2">Scott McCabe and his crew have been protecting Delaware County homes since 1980. Asphalt, slate, cedar, copper, metal, and flat roofs — no subcontractors, BBB A+ rated, and a 4.9 average on Angi across 47 verified reviews.</p>
+    <div class="hero-stats" data-reveal="up" style="--i:3">
+      <div class="hero-stat">
+        <div class="number">46</div>
+        <div class="label">Years in Delaware County</div>
+      </div>
+      <div class="hero-stat">
+        <div class="number">4.9★</div>
+        <div class="label">47 Angi Reviews</div>
+      </div>
+    </div>
+    <div class="hero-buttons" data-reveal="up" style="--i:4">
+      <a href="tel:6105176635" class="btn btn-accent">Call (610) 517-6635</a>
+      <a href="#services" class="btn btn-outline-white">Our Services</a>
+    </div>
+  </div>
+</div>
+
+<!-- ─── Services (Photo-Rich Cards) ─── -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label" data-reveal="fade">Our Services</span>
+      <h2 class="section-title" data-reveal="up">Every type of roof. One trusted crew.</h2>
+      <p class="section-subtitle" data-reveal="up">Whether your home is a Main Line Tudor, a Swarthmore Victorian, a Wallingford colonial, or a Media row home, McCabe and Son has the materials, tools, and experience to do the job right — and clean up after.</p>
+    </div>
+    <div class="card-grid">
+      
+    <div class="card">
+      <div class="card-photo"><img src="https://pub.hyperagent.com/api/published/pbf01KS4B15Q9_J82H1QGBTP837JJ0/f9274bc9-e7a0-4d04-beaf-73b17640f921.png" alt="Asphalt shingle roofs"></div>
+      <div class="card-icon"><i data-lucide="home" stroke-width="1.5"></i></div>
+      <div class="card-body">
+        <h3>Asphalt Shingle Roofs</h3>
+        <p>Architectural shingle installation and full replacement. GAF and CertainTeed materials with manufacturer warranties — hand-nailed, properly flashed, and cleaned up the same day.</p>
+      </div>
+    </div>
+    <div class="card card-dark">
+      <div class="card-photo"><img src="https://pub.hyperagent.com/api/published/pbf01KS4B15AR_13FEZ3F7F3RCY55Z/adb9412b-1740-442e-80c2-777020c83878.png" alt="Slate roofing"></div>
+      <div class="card-icon"><i data-lucide="layers" stroke-width="1.5"></i></div>
+      <div class="card-body">
+        <h3>Slate Roofing</h3>
+        <p>Natural slate installation, repair, and matching for Main Line and historic homes. A specialty we've practiced for 46 years — and one of the few jobs you still want done by hand.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-photo"><img src="https://pub.hyperagent.com/api/published/pbf01KS4B165C_TJP2HWDERRMYZ8A3/becc5eec-43fa-46fe-bc6d-d1c919c7ecef.png" alt="Custom copper roofing"></div>
+      <div class="card-icon"><i data-lucide="hammer" stroke-width="1.5"></i></div>
+      <div class="card-body">
+        <h3>Custom Copper Roofing</h3>
+        <p>Standing seam copper, bay window copper, and copper flashing for Victorians, Tudors, and any historic home that deserves it. Built to outlast everyone who'll ever own it.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-photo"><img src="https://pub.hyperagent.com/api/published/pbf01KS4B14SC_V8SBP1R9MNWMMQJB/a62ff2e6-a1f8-4625-96f7-56604055e82a.png" alt="Cedar shake roofs"></div>
+      <div class="card-icon"><i data-lucide="trees" stroke-width="1.5"></i></div>
+      <div class="card-body">
+        <h3>Cedar Shake Roofs</h3>
+        <p>Cedar shake installation and repair, plus matched cedar siding. Cleanly installed over proper underlayment for the longest possible life.</p>
+      </div>
+    </div>
+    <div class="card card-dark">
+      <div class="card-photo"><img src="https://pub.hyperagent.com/api/published/pbf01KS4B1K70_H2MDC3PA1PNYC4K5/c8b370f9-36ab-48af-9dc6-32d3d220cf64.png" alt="Flat and low-slope roofs"></div>
+      <div class="card-icon"><i data-lucide="square" stroke-width="1.5"></i></div>
+      <div class="card-body">
+        <h3>Flat &amp; Low-Slope Roofs</h3>
+        <p>EPDM rubber, modified bitumen, and TPO membrane installations on residential additions, garages, and small commercial buildings. Properly seamed and flashed.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-photo"><img src="https://pub.hyperagent.com/api/published/pbf01KS4B16JV_6MANC4QZ1ZS085AQ/76293809-9e6d-4cb6-b1d5-362e5a96b6d9.png" alt="Rain gutters"></div>
+      <div class="card-icon"><i data-lucide="route" stroke-width="1.5"></i></div>
+      <div class="card-body">
+        <h3>Gutters &amp; Leaf Guards</h3>
+        <p>Seamless aluminum and copper gutter installations, leaf guard systems, gutter cleaning, and gutter repairs. Sized to handle Pennsylvania downpours.</p>
+      </div>
+    </div>
+
+      <!-- Each photo-rich service card:
+      <div class="card">
+        <div class="card-photo"><img src="STOCK_PHOTO_URL" alt="Service name"></div>
+        <div class="card-icon"><i data-lucide="ICON_NAME" stroke-width="1.5"></i></div>
+        <div class="card-body">
+          <h3>Service Name</h3>
+          <p>Description.</p>
+        </div>
+      </div>
+      Add class "card-dark" to the 2nd and 5th cards for alternating contrast.
+      -->
+    </div>
+  </div>
+</section>
+
+<!-- ─── Project Gallery (uniform 3x2 grid by default) ─── -->
+<section class="gallery-section" id="gallery">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label" data-reveal="fade">Recent Work</span>
+      <h2 class="section-title" data-reveal="up">A portfolio built over four decades.</h2>
+      <p class="section-subtitle" data-reveal="up">From Main Line slate mansions to Delaware County colonials and the occasional Victorian with custom copper. Every job photographed at completion. No before-and-after gimmicks — just the finished roof.</p>
+    </div>
+    <div class="gallery-grid">
+      
+      <div class="gallery-tile">
+        <img src="https://pub.hyperagent.com/api/published/pbf01KS4B1KQ0_MVC4CJATB8AQ70S5/3c5efd79-9ca0-475a-a87b-9f4dfd2680a7.png" alt="Main Line Tudor with slate roof">
+        <div class="gallery-caption">Main Line Tudor · hand-laid slate</div>
+      </div>
+      <div class="gallery-tile">
+        <img src="https://pub.hyperagent.com/api/published/pbf01KS4B1M6T_0CDSNDC1FJ30WK3J/0bb90663-ce6b-4078-9e90-28930a969a3b.png" alt="Delaware County colonial with new asphalt roof">
+        <div class="gallery-caption">Delaware County colonial · architectural shingles</div>
+      </div>
+      <div class="gallery-tile">
+        <img src="https://pub.hyperagent.com/api/published/pbf01KS4B1MJ7_970Y6DJ4KRHH187B/43f90ca8-a860-46c0-86b6-a226d589a250.png" alt="Victorian with custom copper roofing">
+        <div class="gallery-caption">Victorian · custom copper bay window</div>
+      </div>
+      <div class="gallery-tile">
+        <img src="https://pub.hyperagent.com/api/published/pbf01KS4B1MXD_7ZWPG0MEDAYDX8WY/8cb8c184-c9cf-44b3-96f8-bb6d771ffb4a.png" alt="Stone farmhouse with cedar shake roof">
+        <div class="gallery-caption">Stone farmhouse · cedar shake</div>
+      </div>
+      <div class="gallery-tile">
+        <img src="https://pub.hyperagent.com/api/published/pbf01KS4B1N85_MP2QA74T46TQQJAJ/1d87d1a5-37ca-47c5-80ff-7574ba0adbf5.png" alt="Split level with new roof and gutters">
+        <div class="gallery-caption">Split level · roof + seamless gutters</div>
+      </div>
+      <div class="gallery-tile">
+        <img src="https://pub.hyperagent.com/api/published/pbf01KS4B1NNJ_ZM5CWC6AHJ7DRNKW/2bd6bbd7-7388-4653-a72b-41baf033b024.png" alt="Standing seam copper detail">
+        <div class="gallery-caption">Standing seam copper · ridge detail</div>
+      </div>
+
+      <!-- Default: uniform 3x2 grid. Each tile:
+      <div class="gallery-tile">
+        <img src="STOCK_OR_AI_PHOTO_URL" alt="Caption">
+        <div class="gallery-caption">Caption</div>
+      </div>
+      Optional mosaic variants (use sparingly):
+        <div class="gallery-tile wide">    spans 2 columns
+        <div class="gallery-tile tall">    spans 2 rows
+      Recommended count: 6 tiles. -->
+    </div>
+  </div>
+</section>
+
+<!-- ─── About: Two-Column with Photo Features ─── -->
+<section class="section section-alt" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div>
+        <span class="about-label" data-reveal="fade">About McCabe and Son Roofing</span>
+        <h2 class="about-title" data-reveal="up">Family-owned. Family-operated. Since 1980.</h2>
+        <p class="about-text" data-reveal="up">McCabe and Son Roofing was founded in 1980 by the McCabe family in Delaware County, Pennsylvania, and incorporated as an LLC in 2012. Today, Scott McCabe serves as President — and on every job. The crew is in-house. No subcontractors, ever.</p>
+        <p class="about-text" data-reveal="up">We specialize in residential roofing of every type — asphalt shingle, slate, cedar shake, custom copper, standing seam metal, and flat low-slope — plus siding, gutters, and the carpentry that goes with them. Combining old-world craftsmanship with modern materials and methods. PA HIC license on file, BBB A+ rated, and a Nextdoor Neighborhood Favorite in 2023.</p>
+        <a href="#contact" class="btn btn-ghost-accent" data-reveal="up">Schedule a Free Estimate</a>
+        <div class="about-stats" data-reveal="up">
+          
+        <div>
+          <h4>1980</h4>
+          <p>Family-owned since</p>
+        </div>
+        <div>
+          <h4>A+</h4>
+          <p>BBB Rating</p>
+        </div>
+        <div>
+          <h4>4.9★</h4>
+          <p>47 Reviews on Angi</p>
+        </div>
+
+        </div>
+      </div>
+      <div class="about-features" data-reveal="up">
+        
+        <div class="about-feature">
+          <div class="about-feature-photo"><img src="https://pub.hyperagent.com/api/published/pbf01KS4B1P1D_N4NY5GPBQ1XHF0JH/64ff558d-ec9b-47c7-b894-1ab5197c5f54.png" alt="Scott McCabe, President"></div>
+          <div><h3>Scott McCabe runs every job</h3><p>The president of the company is on your project. Same number you call. Same person who shows up. No layers, no runaround.</p></div>
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-photo"><img src="https://pub.hyperagent.com/api/published/pbf01KS4B1PQS_FAQHX1ZH06Q852K2/65943180-825d-4b6d-94c5-f8607d2b4753.png" alt="No subcontractors"></div>
+          <div><h3>No subcontractors. Ever.</h3><p>Our crew is in-house, full-time, and trained on every material we install. We don't farm jobs out to whoever has a truck this week.</p></div>
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-photo"><img src="https://pub.hyperagent.com/api/published/pbf01KS4B1PE5_ZS25TQPGNFR0BSGZ/02be694c-38ac-4e7c-88c3-fcd743cf3b9c.png" alt="Premium materials"></div>
+          <div><h3>Premium materials, manufacturer warranties</h3><p>GAF, CertainTeed, IKO, and Owens Corning for shingle roofs. Genuine copper. Hand-split cedar shake. Real slate. Everything backed by a manufacturer warranty.</p></div>
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-photo"><img src="https://pub.hyperagent.com/api/published/pbf01KS4B1Q37_0YN78ZR75P70YAKX/8f69d071-e79e-4e41-a326-9789284579a8.png" alt="Old-world craftsmanship"></div>
+          <div><h3>Old-world craftsmanship, modern methods</h3><p>Hand-nailed shingles in straight courses. Properly stepped flashing. Tarps down before the first nail comes out. Yards cleaner when we leave than when we got here.</p></div>
+        </div>
+
+        <!-- Each photo-rich feature:
+        <div class="about-feature">
+          <div class="about-feature-photo"><img src="STOCK_PHOTO_URL" alt="Feature title"></div>
+          <div><h3>Title</h3><p>Description.</p></div>
+        </div>
+        -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Service Areas ─── -->
+<section class="section" id="areas">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label" data-reveal="fade">Where We Work</span>
+      <h2 class="section-title" data-reveal="up">Trusted across Delaware County, Chester County, and the Main Line.</h2>
+      <p class="section-subtitle" data-reveal="up">Based in Morton, PA, with crews regularly working across the surrounding communities and the Main Line.</p>
+    </div>
+    <div class="area-pills">
+            <span class="area-pill">Morton</span>
+      <span class="area-pill">Swarthmore</span>
+      <span class="area-pill">Wallingford</span>
+      <span class="area-pill">Media</span>
+      <span class="area-pill">Springfield</span>
+      <span class="area-pill">Drexel Hill</span>
+      <span class="area-pill">Havertown</span>
+      <span class="area-pill">Broomall</span>
+      <span class="area-pill">Newtown Square</span>
+      <span class="area-pill">Rose Valley</span>
+      <span class="area-pill">Rutledge</span>
+      <span class="area-pill">Aldan</span>
+      <span class="area-pill">Lansdowne</span>
+      <span class="area-pill">Ridley Park</span>
+      <span class="area-pill">Folsom</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Testimonials: Dark Island ─── -->
+<section class="dark-island" id="reviews">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label" data-reveal="fade">Client Testimonials</span>
+      <h2 class="section-title" data-reveal="up">What Our Clients Say</h2>
+      <p class="section-subtitle" data-reveal="up">47 verified reviews on Angi, 4.9-star average. Here's what neighbors across Delaware County are saying about Scott and the crew.</p>
+    </div>
+    <div class="card-grid testimonials-grid">
+      
+    <div class="dark-card">
+      <div class="star-row"><i data-lucide="star" stroke-width="1.5"></i><i data-lucide="star" stroke-width="1.5"></i><i data-lucide="star" stroke-width="1.5"></i><i data-lucide="star" stroke-width="1.5"></i><i data-lucide="star" stroke-width="1.5"></i></div>
+      <p class="review-text">"Wow...what an excellent job Scott and his crew did on a complete install of my new roof. Everything Scott laid out in estimate was done and then some. True craftsmanship, expertise, honesty and integrity is what he delivered and what you can expect. All done in a day before the rain but no corners cut just a superb job with complete satisfaction."</p>
+      <p class="review-author">L. G. · Verified review on BuildZoom</p>
+    </div>
+    <div class="dark-card">
+      <div class="star-row"><i data-lucide="star" stroke-width="1.5"></i><i data-lucide="star" stroke-width="1.5"></i><i data-lucide="star" stroke-width="1.5"></i><i data-lucide="star" stroke-width="1.5"></i><i data-lucide="star" stroke-width="1.5"></i></div>
+      <p class="review-text">"Scott got back to us quickly with a thorough estimate. He answered tons of emails from us with lots of questions, and dropped off sample after sample of shingles for us to choose from. Our full roof replacement and new gutters were completed in less than 3 days — and they even came back an extra day to do a final cleaning after the snow melted."</p>
+      <p class="review-author">Amanda C. · Verified review on Angi</p>
+    </div>
+    <div class="dark-card">
+      <div class="star-row"><i data-lucide="star" stroke-width="1.5"></i><i data-lucide="star" stroke-width="1.5"></i><i data-lucide="star" stroke-width="1.5"></i><i data-lucide="star" stroke-width="1.5"></i><i data-lucide="star" stroke-width="1.5"></i></div>
+      <p class="review-text">"This is the third roofing job McCabe has done for us. Their pricing is fair and their work is outstanding — they are great craftsmen and work efficiently. Roofing is a dirty business and they do an excellent job cleaning up the job site when finished — our yard was actually cleaner when they left! We give McCabe Roofing 5 stars."</p>
+      <p class="review-author">Paul B. · Verified review on Angi</p>
+    </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA ─── -->
+<section class="cta-section" id="contact">
+  <div class="cta-island" style="max-width:1280px;margin:0 auto">
+    <span class="section-label" data-reveal="fade">Get in Touch</span>
+    <h2 data-reveal="up">Need a new roof? Let's walk yours.</h2>
+    <p data-reveal="fade">Free, written estimates. We bring shingle and slate samples so you can match what you have or upgrade. If your house has skylights, dormers, copper flashing, or any kind of complicated layout — we've done it.</p>
+    <a href="tel:6105176635" class="cta-phone" data-reveal="scale">(610) 517-6635</a>
+    <div class="cta-details" data-reveal="fade">Morton, PA 19070 &nbsp;|&nbsp; Mon–Fri 8a–7p · Sat 9a–3p</div>
+    <div class="cta-email" data-reveal="fade"><a href="/cdn-cgi/l/email-protection#abc2c5cdc4ebc6c8c8cac9cecac5cfd8c4c5d9c4c4cdc2c5cc85c8c4c6"><span class="__cf_email__" data-cfemail="86efe8e0e9c6ebe5e5e7e4e3e7e8e2f5e9e8f4e9e9e0efe8e1a8e5e9eb">[email&#160;protected]</span></a></div>
+    <a href="tel:6105176635" class="btn btn-accent" data-reveal="up">Schedule a Free Estimate</a>
+  </div>
+</section>
+
+<!-- ─── Footer ─── -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <!-- Same transparent-bg logo as the nav. Falls back to .footer-brand-text only if
+               stripping the logo background failed. -->
+          <img src="https://pub.hyperagent.com/api/published/pbf01KS4B1JRC_Z7K31123AGFVQRWZ/mccabe_logo_clean.png" alt="McCabe and Son Roofing">
+          <span class="footer-brand-text">McCabe and Son Roofing</span>
+        </div>
+        <p class="footer-desc">Family-owned Delaware County roofers since 1980. Asphalt, slate, cedar, copper, metal, and flat roofs · Siding · Gutters. BBB A+ rated. 1913 Pershing Ave, Morton, PA 19070.</p>
+        <div class="footer-social">
+          <a href="#"><i data-lucide="facebook" stroke-width="1.5"></i></a>
+          <a href="#"><i data-lucide="instagram" stroke-width="1.5"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>          <li><a href="#services">Asphalt Shingles</a></li>
+          <li><a href="#services">Slate Roofing</a></li>
+          <li><a href="#services">Cedar Shakes</a></li>
+          <li><a href="#services">Custom Copper</a></li>
+          <li><a href="#services">Metal Roofing</a></li>
+          <li><a href="#services">Flat & Low-Slope</a></li></ul>
+      </div>
+      <div>
+        <h4>Service Areas</h4>
+        <ul>          <li><a href="#areas">Morton, PA</a></li>
+          <li><a href="#areas">Swarthmore, PA</a></li>
+          <li><a href="#areas">Wallingford, PA</a></li>
+          <li><a href="#areas">Media, PA</a></li>
+          <li><a href="#areas">Springfield, PA</a></li>
+          <li><a href="#areas">Drexel Hill, PA</a></li></ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:6105176635" style="display:flex;align-items:center;gap:12px"><i data-lucide="phone" style="width:20px;height:20px;color:var(--accent);flex-shrink:0" stroke-width="1.5"></i>(610) 517-6635</a></li>
+          <li><a href="#contact" style="display:flex;align-items:flex-start;gap:12px"><i data-lucide="map-pin" style="width:20px;height:20px;color:var(--accent);flex-shrink:0" stroke-width="1.5"></i>Morton, PA 19070</a></li>
+          <li><a href="/cdn-cgi/l/email-protection#20494e464f604d4343414245414e44534f4e524f4f46494e470e434f4d" style="display:flex;align-items:center;gap:12px"><i data-lucide="mail" style="width:20px;height:20px;color:var(--accent);flex-shrink:0" stroke-width="1.5"></i><span class="__cf_email__" data-cfemail="e38a8d858ca38e8080828186828d87908c8d918c8c858a8d84cd808c8e">[email&#160;protected]</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 McCabe and Son Roofing. All rights reserved.</p>
+      <div style="display:flex;gap:24px">
+        <a href="#" style="color:var(--slate-500);text-decoration:none">Privacy Policy</a>
+        <a href="#" style="color:var(--slate-500);text-decoration:none">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+(function(){
+  lucide.createIcons();
+  var nav=document.getElementById('main-nav'),hero=document.getElementById('hero');
+  var nIO=new IntersectionObserver(function(e){e.forEach(function(en){if(en.isIntersecting)nav.classList.remove('nav-scrolled');else nav.classList.add('nav-scrolled')})},{threshold:0,rootMargin:'-60px 0px 0px 0px'});
+  nIO.observe(hero);
+  var r=document.querySelectorAll('[data-reveal]'),g=document.querySelectorAll('.card-grid,.testimonials-grid,.area-pills,.gallery-grid');
+  var io=new IntersectionObserver(function(e){e.forEach(function(en){if(en.isIntersecting){en.target.classList.add('visible');io.unobserve(en.target)}})},{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+  r.forEach(function(el){io.observe(el)});
+  g.forEach(function(el){io.observe(el)});
+})();
+</script>
+<script>
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape' && window.parent !== window) {
+    window.parent.postMessage({ type: 'close-fullscreen' }, '*');
+  }
+});
+</script>
+<!-- broken-img-handler -->
+<script>
+(function(){
+  if(window.__brokenImgHandler)return;
+  window.__brokenImgHandler=true;
+  var MAX=5,DELAYS=[2000,4000,8000,16000,32000];
+  document.addEventListener('error',function(e){
+    var img=e.target;
+    if(!img||img.tagName!=='IMG')return;
+    var liveSrc=img.getAttribute('src');
+    var src=img.dataset.haOriginalSrc||liveSrc;
+    if(!src)return;
+    if(img.dataset.haOriginalSrc&&liveSrc&&liveSrc!==img.dataset.haOriginalSrc&&liveSrc.indexOf('_r=')<0){src=liveSrc;img.dataset.haOriginalSrc=src;img.dataset.haRetryCount='0'}
+    else if(!img.dataset.haOriginalSrc){img.dataset.haOriginalSrc=src}
+    var attempt=parseInt(img.dataset.haRetryCount||'0',10);
+    if(img.dataset.haPhId){var old=document.getElementById(img.dataset.haPhId);if(old)old.remove()}
+    var ph=document.createElement('div');
+    ph.className='ha-img-placeholder'+(attempt>=MAX?' ha-failed':'');
+    ph.id='ha-ph-'+Math.random().toString(36).slice(2,9);
+    var w=img.getAttribute('width');var h=img.getAttribute('height');
+    if(w)ph.style.width=w+(isNaN(Number(w))?'':'px');
+    else if(img.style.width)ph.style.width=img.style.width;
+    else if(img.width>1)ph.style.width=img.width+'px';
+    if(h)ph.style.height=h+(isNaN(Number(h))?'':'px');
+    else if(img.style.height)ph.style.height=img.style.height;
+    else if(img.height>1)ph.style.height=img.height+'px';
+    ph.textContent=attempt>=MAX?'Image unavailable':'Loading image\u2026';
+    img.dataset.haPhId=ph.id;
+    if(img.dataset.haOrigDisplay==null)img.dataset.haOrigDisplay=img.style.display||'';
+    img.style.display='none';
+    img.insertAdjacentElement('afterend',ph);
+    if(attempt<MAX){
+      img.dataset.haRetryCount=String(attempt+1);
+      setTimeout(function(){
+        if(!img.isConnected)return;
+        if(img.dataset.haOriginalSrc!==src)return;
+        if(img.complete&&img.naturalWidth>0)return;
+        var curSrc=img.getAttribute('src');
+        if(curSrc&&curSrc.indexOf(src)!==0)return;
+        var fresh=src+(src.indexOf('?')>=0?'&':'?')+'_r='+(attempt+1)+'_'+Date.now();
+        img.src=fresh;
+      },DELAYS[attempt]);
+    }
+  },true);
+  document.addEventListener('load',function(e){
+    var img=e.target;
+    if(!img||img.tagName!=='IMG')return;
+    if(img.dataset.haPhId){
+      var ph=document.getElementById(img.dataset.haPhId);
+      if(ph)ph.remove();
+      delete img.dataset.haPhId;
+      img.style.display=img.dataset.haOrigDisplay||'';
+      delete img.dataset.haOrigDisplay;
+      delete img.dataset.haOriginalSrc;
+      delete img.dataset.haRetryCount;
+    }
+  },true);
+})();
+</script>
+</body>
+</html>
